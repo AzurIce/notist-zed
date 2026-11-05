@@ -31,11 +31,18 @@ literals use native Notist syntax, not Markdown.
 
 ## Development
 
+Enter the pinned Nix development shell with `nix develop`, or run `direnv allow`
+to load it automatically. It provides Rust (Cargo, rustfmt and Clippy), Python 3,
+Git, a C compiler, Tree-sitter CLI and Node.js. The inputs share the grammar
+repository's pinned toolchain versions. Zed still manages its WASI SDK separately
+when installing the extension; no Rust WASM runtime is built by this project.
+
 All four grammars are pinned to one immutable commit in `extension.toml`.
 Highlights, bracket and injection queries are generated from that revision;
 Zed-specific indents, outline and text objects are maintained here.
 
 ```sh
+nix develop
 python3 scripts/sync-queries.py --check
 cargo test --locked --manifest-path tests/validation/Cargo.toml
 cargo fmt --check --manifest-path tests/validation/Cargo.toml

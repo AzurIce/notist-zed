@@ -1,4 +1,5 @@
 /grammars/
+/.direnv/
 **/target/
 __pycache__/
 *.wasm
