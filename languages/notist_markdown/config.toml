@@ -1,0 +1,14 @@
+name = "Notist Markdown"
+grammar = "notist_markdown"
+path_suffixes = ["nmd", "notmd"]
+code_fence_block_name = "nmd"
+block_comment = { start = "<!--", end = "-->" }
+tab_size = 2
+auto_indent_on_paste = false
+auto_indent_using_last_non_empty_line = false
+brackets = [
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "`", end = "`", close = false, newline = false },
+  { start = "*", end = "*", close = false, newline = false, surround = true },
+]

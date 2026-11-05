@@ -1,0 +1,26 @@
+id = "notist"
+name = "Notist"
+version = "0.1.0"
+schema_version = 1
+authors = ["AzurIce"]
+description = "Notist markup, Code modules and Markdown language support"
+repository = "https://github.com/AzurIce/notist-zed"
+
+[grammars.notist]
+repository = "https://github.com/AzurIce/tree-sitter-notist"
+rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"
+
+[grammars.notist_code]
+repository = "https://github.com/AzurIce/tree-sitter-notist"
+rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"
+path = "notist-code"
+
+[grammars.notist_markdown]
+repository = "https://github.com/AzurIce/tree-sitter-notist"
+rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"
+path = "notist-markdown"
+
+[grammars.notist_markdown_inline]
+repository = "https://github.com/AzurIce/tree-sitter-notist"
+rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"
+path = "notist-markdown-inline"

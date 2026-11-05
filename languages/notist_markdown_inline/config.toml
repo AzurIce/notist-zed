@@ -1,0 +1,4 @@
+name = "Notist Markdown Inline"
+grammar = "notist_markdown_inline"
+path_suffixes = []
+tab_size = 2

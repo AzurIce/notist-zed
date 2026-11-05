@@ -1,0 +1,15 @@
+name = "Notist"
+grammar = "notist"
+path_suffixes = ["not"]
+code_fence_block_name = "not"
+line_comments = ["// "]
+block_comment = { start = "/*", end = "*/" }
+word_characters = ["-"]
+tab_size = 2
+autoclose_before = ";:.,=}])>"
+brackets = [
+  { start = "[", end = "]", close = true, newline = true, not_in = ["string", "comment"] },
+  { start = "(", end = ")", close = true, newline = true, not_in = ["string", "comment"] },
+  { start = "\"", end = "\"", close = false, newline = false },
+  { start = "`", end = "`", close = false, newline = false },
+]
