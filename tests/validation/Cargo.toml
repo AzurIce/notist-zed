@@ -11,5 +11,5 @@ path = "lib.rs"
 
 [dev-dependencies]
 tree-sitter = "0.26.13"
-tree-sitter-notist = { git = "https://github.com/AzurIce/tree-sitter-notist", rev = "f6c051570ba9becb1b6722f24c81c5582fd50542" }
+tree-sitter-notist = { git = "https://github.com/AzurIce/tree-sitter-notist", rev = "162928d0aa555432c1a8f48ea75641341850e0a2" }
 toml = "0.8"

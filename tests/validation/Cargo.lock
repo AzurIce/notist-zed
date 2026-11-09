@@ -263,7 +263,7 @@ checksum = "d0af592be68c579aa78a16846bd19422978c3c52e438523d45ff5d1bff1f9d4a"
 [[package]]
 name = "tree-sitter-notist"
 version = "0.1.0"
-source = "git+https://github.com/AzurIce/tree-sitter-notist?rev=f6c051570ba9becb1b6722f24c81c5582fd50542#f6c051570ba9becb1b6722f24c81c5582fd50542"
+source = "git+https://github.com/AzurIce/tree-sitter-notist?rev=162928d0aa555432c1a8f48ea75641341850e0a2#162928d0aa555432c1a8f48ea75641341850e0a2"
 dependencies = [
  "cc",
  "tree-sitter-language",

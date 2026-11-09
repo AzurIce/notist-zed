@@ -17,19 +17,19 @@ languages = ["Notist", "Notist Code", "Notist Markdown"]
 
 [grammars.notist]
 repository = "https://github.com/AzurIce/tree-sitter-notist"
-rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"
+rev = "162928d0aa555432c1a8f48ea75641341850e0a2"
 
 [grammars.notist_code]
 repository = "https://github.com/AzurIce/tree-sitter-notist"
-rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"
+rev = "162928d0aa555432c1a8f48ea75641341850e0a2"
 path = "notist-code"
 
 [grammars.notist_markdown]
 repository = "https://github.com/AzurIce/tree-sitter-notist"
-rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"
+rev = "162928d0aa555432c1a8f48ea75641341850e0a2"
 path = "notist-markdown"
 
 [grammars.notist_markdown_inline]
 repository = "https://github.com/AzurIce/tree-sitter-notist"
-rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"
+rev = "162928d0aa555432c1a8f48ea75641341850e0a2"
 path = "notist-markdown-inline"

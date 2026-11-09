@@ -8,6 +8,10 @@ Language support for [Notist](https://github.com/AzurIce/Notist), powered by
 - **Notist Markdown**: `.nmd` / `.notmd`, with recursive Notist/Markdown body injections.
 - Syntax highlighting, bracket matching, outline, indentation and Code text objects.
 
+The grammars include member/wildcard imports, `p"..."` Path literals, receiver
+methods, `for` / `#for` content loops and function `where` constraints. Type rules,
+constraint checking and resource resolution are handled by Notist's language server.
+
 Ordinary `.md` / `.markdown` files keep Zed's built-in Markdown association. Select
 **Notist Markdown** manually to use Notist extensions in those files.
 

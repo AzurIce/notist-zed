@@ -123,11 +123,11 @@ mod tests {
         for (language, source) in [
             (
                 notist::LANGUAGE,
-                "#import \"lib.notc\" as lib;\n= Heading\n#lib.panel(title: \"Hi\")[*body*]",
+                "#import \"lib.notc\": panel as box, label,;\n= Heading\n#link(p\"./guide.not\")[*body*]\n#for x in (1, 2) [#text(text: str(x))]",
             ),
             (
                 notist::CODE_LANGUAGE,
-                "import \"lib.notc\" as lib;\nfn mark<C: Type>[children: C] -> C { if C == InlineContent { [#lib.emph[#children]] } else { [ #children ] } }",
+                "import \"lib.notc\": *;\nfn link<T: Type>(target: T) -> InlineContent where T == Path || T == String;\nfn path(dir: Path = p\".\") -> Path { dir.join(\"img\").join(\"chart.svg\") }\nfn labels(xs: Array<String>) -> InlineContent { for x in xs [#text(text: x)] }\nfn count() -> Int { make_array().len() }",
             ),
             (
                 notist::MARKDOWN_LANGUAGE,
@@ -135,7 +135,7 @@ mod tests {
             ),
             (
                 notist::MARKDOWN_INLINE_LANGUAGE,
-                "**#lib.badge<InlineContent>(text: lib.label(1 + 2))[body]**",
+                "**#link(p\"./guide.not\")[guide]** and #for x in (1, 2) [#text(text: str(x))]",
             ),
         ] {
             let mut parser = Parser::new();

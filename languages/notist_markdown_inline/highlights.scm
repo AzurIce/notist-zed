@@ -40,12 +40,20 @@
 (strikethrough) @emphasis
 (comment) @comment
 (string) @string
+(path_literal) @string.special
 (number) @number
 (boolean) @boolean
 (math) @string.special
 (call name: (path) @function)
 (reference name: (path) @variable)
 ["#import" "as" "let" "if" "else" "match" "comptime"] @keyword
+["for" "in" "#for"] @keyword
+(for_expression binding: (identifier) @variable.parameter)
+(markup_for_expression binding: (identifier) @variable.parameter)
+(member_expression member: (identifier) @property)
+(invoke_expression function: (member_expression member: (identifier) @function))
+(import_member name: (identifier) @variable)
+(import_member alias: (identifier) @variable)
 (invoke_expression function: (path) @function)
 (binary_expression operator: _ @operator)
 (unary_expression operator: _ @operator)
