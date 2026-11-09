@@ -10,9 +10,29 @@ jobs:
         with:
           python-version: "3.12"
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: tests/validation
       - run: python3 scripts/sync-queries.py --check
+      - run: cargo test --locked -j8 -- --test-threads=4
+      - run: cargo build --locked -j8 --target wasm32-wasip2
+      - run: cargo fmt --check
       - run: cargo test --locked --manifest-path tests/validation/Cargo.toml
       - run: cargo fmt --check --manifest-path tests/validation/Cargo.toml
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install WASI SDK
+        run: |
+          curl --fail --location --retry 3 https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz --output "$RUNNER_TEMP/wasi-sdk.tar.gz"
+          mkdir -p "$RUNNER_TEMP/wasi-sdk"
+          tar -xzf "$RUNNER_TEMP/wasi-sdk.tar.gz" -C "$RUNNER_TEMP/wasi-sdk" --strip-components=1
+      - name: Compile all four grammars with Zed's flags
+        run: python3 scripts/check-wasm.py --sdk "$RUNNER_TEMP/wasi-sdk"

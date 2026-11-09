@@ -3,7 +3,7 @@ grammar = "notist"
 path_suffixes = ["not"]
 code_fence_block_name = "not"
 line_comments = ["// "]
-block_comment = { start = "/*", end = "*/" }
+block_comment = { start = "/*", end = "*/", prefix = "", tab_size = 2 }
 word_characters = ["-"]
 tab_size = 2
 autoclose_before = ";:.,=}])>"

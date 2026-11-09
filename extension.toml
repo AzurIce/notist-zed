@@ -6,6 +6,15 @@ authors = ["AzurIce"]
 description = "Notist markup, Code modules and Markdown language support"
 repository = "https://github.com/AzurIce/notist-zed"
 
+[language_servers.notist]
+name = "Notist LSP"
+languages = ["Notist", "Notist Code", "Notist Markdown"]
+
+[language_servers.notist.language_ids]
+"Notist" = "notist"
+"Notist Code" = "notist_code"
+"Notist Markdown" = "notist_markdown"
+
 [grammars.notist]
 repository = "https://github.com/AzurIce/tree-sitter-notist"
 rev = "f6c051570ba9becb1b6722f24c81c5582fd50542"

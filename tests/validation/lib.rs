@@ -34,6 +34,20 @@ mod tests {
         let manifest = manifest();
         assert_eq!(manifest["schema_version"].as_integer(), Some(1));
         assert_eq!(manifest["id"].as_str(), Some("notist"));
+        let server = &manifest["language_servers"]["notist"];
+        assert_eq!(
+            server["languages"].as_array().unwrap(),
+            &["Notist", "Notist Code", "Notist Markdown"].map(toml::Value::from)
+        );
+        assert_eq!(server["language_ids"]["Notist"].as_str(), Some("notist"));
+        assert_eq!(
+            server["language_ids"]["Notist Code"].as_str(),
+            Some("notist_code")
+        );
+        assert_eq!(
+            server["language_ids"]["Notist Markdown"].as_str(),
+            Some("notist_markdown")
+        );
         let tests: toml::Value = include_str!("Cargo.toml").parse().unwrap();
         let revision = tests["dev-dependencies"]["tree-sitter-notist"]["rev"]
             .as_str()
@@ -46,6 +60,23 @@ mod tests {
                     .parse()
                     .unwrap();
             assert_eq!(config["grammar"].as_str(), Some(name));
+            // Zed's BlockCommentConfigHelper requires all four fields in its
+            // table representation; parsing as toml::Value alone misses this.
+            if let Some(comment) = config.get("block_comment") {
+                for field in ["start", "end", "prefix"] {
+                    assert!(
+                        comment.get(field).and_then(toml::Value::as_str).is_some(),
+                        "{name}: block_comment.{field} must be a string"
+                    );
+                }
+                assert!(
+                    comment
+                        .get("tab_size")
+                        .and_then(toml::Value::as_integer)
+                        .is_some_and(|size| (1..=128).contains(&size)),
+                    "{name}: block_comment.tab_size must be in 1..=128"
+                );
+            }
             assert_eq!(manifest["grammars"][name]["rev"].as_str(), Some(revision));
             for suffix in config["path_suffixes"].as_array().unwrap() {
                 assert!(suffixes.insert(suffix.as_str().unwrap().to_owned()));
