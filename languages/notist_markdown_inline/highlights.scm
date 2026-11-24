@@ -60,5 +60,5 @@
 (named_argument name: (_) @variable.parameter)
 (dict_entry key: (_) @property)
 ["(" ")" "[" "]"] @punctuation.bracket
-["#" "@" "@!" "," ":" "." ";"] @punctuation.delimiter
+["#" "@" "@!" "," ":" "."] @punctuation.delimiter
 (negative_number "-" @operator)

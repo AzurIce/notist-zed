@@ -1,2 +1,2 @@
-[(string) (path_literal) (raw_inline) (raw_content) (math)] @string
+(string) @string
 (comment) @comment.inclusive

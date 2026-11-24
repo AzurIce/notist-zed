@@ -3,33 +3,27 @@ name = "Notist"
 version = "0.1.0"
 schema_version = 1
 authors = ["AzurIce"]
-description = "Notist markup, Code modules and Markdown language support"
+description = "Notist (.not) code modules and Markdown language support"
 repository = "https://github.com/AzurIce/notist-zed"
 
 [language_servers.notist]
 name = "Notist LSP"
-languages = ["Notist", "Notist Code", "Notist Markdown"]
+languages = ["Notist", "Notist Markdown"]
 
 [language_servers.notist.language_ids]
 "Notist" = "notist"
-"Notist Code" = "notist_code"
 "Notist Markdown" = "notist_markdown"
 
 [grammars.notist]
 repository = "https://github.com/AzurIce/tree-sitter-notist"
-rev = "162928d0aa555432c1a8f48ea75641341850e0a2"
-
-[grammars.notist_code]
-repository = "https://github.com/AzurIce/tree-sitter-notist"
-rev = "162928d0aa555432c1a8f48ea75641341850e0a2"
-path = "notist-code"
+rev = "99ccd9290101e9776df7481b51c7cacc97fb8ee6"
 
 [grammars.notist_markdown]
 repository = "https://github.com/AzurIce/tree-sitter-notist"
-rev = "162928d0aa555432c1a8f48ea75641341850e0a2"
+rev = "99ccd9290101e9776df7481b51c7cacc97fb8ee6"
 path = "notist-markdown"
 
 [grammars.notist_markdown_inline]
 repository = "https://github.com/AzurIce/tree-sitter-notist"
-rev = "162928d0aa555432c1a8f48ea75641341850e0a2"
+rev = "99ccd9290101e9776df7481b51c7cacc97fb8ee6"
 path = "notist-markdown-inline"

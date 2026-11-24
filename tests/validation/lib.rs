@@ -20,7 +20,6 @@ mod tests {
     fn languages() -> Vec<(&'static str, Language)> {
         vec![
             ("notist", notist::LANGUAGE.into()),
-            ("notist_code", notist::CODE_LANGUAGE.into()),
             ("notist_markdown", notist::MARKDOWN_LANGUAGE.into()),
             (
                 "notist_markdown_inline",
@@ -37,13 +36,9 @@ mod tests {
         let server = &manifest["language_servers"]["notist"];
         assert_eq!(
             server["languages"].as_array().unwrap(),
-            &["Notist", "Notist Code", "Notist Markdown"].map(toml::Value::from)
+            &["Notist", "Notist Markdown"].map(toml::Value::from)
         );
         assert_eq!(server["language_ids"]["Notist"].as_str(), Some("notist"));
-        assert_eq!(
-            server["language_ids"]["Notist Code"].as_str(),
-            Some("notist_code")
-        );
         assert_eq!(
             server["language_ids"]["Notist Markdown"].as_str(),
             Some("notist_markdown")
@@ -84,7 +79,7 @@ mod tests {
         }
         assert_eq!(
             suffixes.into_iter().collect::<Vec<_>>(),
-            ["nmd", "not", "notc", "notmd"]
+            ["nmd", "not", "notmd"]
         );
     }
 
@@ -115,7 +110,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!(count, 22);
+        assert_eq!(count, 18);
     }
 
     #[test]
@@ -123,19 +118,15 @@ mod tests {
         for (language, source) in [
             (
                 notist::LANGUAGE,
-                "#import \"lib.notc\": panel as box, label,;\n= Heading\n#link(p\"./guide.not\")[*body*]\n#for x in (1, 2) [#text(text: str(x))]",
-            ),
-            (
-                notist::CODE_LANGUAGE,
-                "import \"lib.notc\": *;\nfn link<T: Type>(target: T) -> InlineContent where T == Path || T == String;\nfn path(dir: Path = p\".\") -> Path { dir.join(\"img\").join(\"chart.svg\") }\nfn labels(xs: Array<String>) -> InlineContent { for x in xs [#text(text: x)] }\nfn count() -> Int { make_array().len() }",
+                "import \"lib.not\": panel as box, label;\nfn Document.render(self) -> Content {\n  let title = \"hello\";\n  [\n    # #(title)\n    #panel()[**Markdown** and #(1_000 + 2)]\n  ]\n}\nfn labels(xs: Array<String>) -> InlineContent { for x in xs [#text(text: x)] }\nfn count() -> Int { make_array().len() }",
             ),
             (
                 notist::MARKDOWN_LANGUAGE,
-                "# Heading\n\n#panel()[\n## Nested\n\n**Markdown** and #badge()\n]\n",
+                "@!(title: \"Guide\")\n#import \"lib.not\": panel\n\n# Heading\n\n#panel()[\n## Nested\n\n**Markdown** and #(1 + 2)\n]\n",
             ),
             (
                 notist::MARKDOWN_INLINE_LANGUAGE,
-                "**#link(p\"./guide.not\")[guide]** and #for x in (1, 2) [#text(text: str(x))]",
+                "**#link(\"./guide.md\")[guide]** and #(1 + 2) and #for x in (1, 2) [#text(text: str(x))]",
             ),
         ] {
             let mut parser = Parser::new();

@@ -3,17 +3,18 @@
 Language support for [Notist](https://github.com/AzurIce/Notist), powered by
 [tree-sitter-notist](https://github.com/AzurIce/tree-sitter-notist).
 
-- **Notist**: native `.not` markup, calls, annotations and imports.
-- **Notist Code**: `.notc` modules, functions, compile-time parameters and expressions.
-- **Notist Markdown**: `.nmd` / `.notmd`, with recursive Notist/Markdown body injections.
-- Syntax highlighting, bracket matching, outline, indentation and Code text objects.
+- **Notist**: `.not` code modules, functions, methods, expressions and Markdown `[...]` content literals.
+- **Notist Markdown**: `.nmd` / `.notmd` (and opt-in `.md` / `.markdown`), with `#import`, `@(...)`/`@!(...)` annotations, `#(expr)` interpolation, `#call` expressions, and recursive Markdown/Notist body injections.
+- Syntax highlighting, bracket matching, outline, indentation and text objects.
 
-The grammars include member/wildcard imports, `p"..."` Path literals, receiver
-methods, `for` / `#for` content loops and function `where` constraints. Type rules,
-constraint checking and resource resolution are handled by Notist's language server.
+The grammars include member/wildcard imports, `fn Type.method` / `self`, receiver
+methods, `for` / `#for` content loops, `#(expr)` interpolation and function `where`
+constraints. Type rules, constraint checking and resource resolution are handled by
+Notist's language server.
 
 Ordinary `.md` / `.markdown` files keep Zed's built-in Markdown association. Select
-**Notist Markdown** manually to use Notist extensions in those files.
+**Notist Markdown** manually (or associate `*.md` in Zed settings) to use Notist
+extensions in those files.
 
 The extension connects to the existing `notist lsp` stdio server. It does not
 download or install Notist automatically. It is not yet listed in the Zed
@@ -24,9 +25,9 @@ extension registry.
 1. Clone this repository.
 2. In Zed, run **zed: install dev extension** from the command palette.
 3. Select the cloned `notist-zed` directory.
-4. Open a `.not`, `.notc`, `.nmd` or `.notmd` file.
+4. Open a `.not`, `.nmd`, `.notmd` or `.md` file.
 
-Zed fetches the pinned grammar repository and builds its four parsers with the
+Zed fetches the pinned grammar repository and builds its three parsers with the
 WASI SDK, which it downloads automatically. Network access is required on first
 installation. The extension's Rust adapter is built for `wasm32-wasip2`; the Nix
 development shell includes that target. Launch Zed from the shell when installing
@@ -53,16 +54,16 @@ The Nix package's launcher is `zeditor`; use `zed` if that is your installation'
 CLI name.
 
 **Notist Markdown Inline** is an injection helper; it has no file associations.
-Code fences also support languages installed in Zed. The native `.notc` content
-literals use native Notist syntax, not Markdown.
+Code fences also support languages installed in Zed. Content literals `[...]`
+inside `.not` modules inject **Notist Markdown** / **Notist Markdown Inline**.
 
 ## Language server
 
 By default the adapter finds `notist` in the worktree's PATH and returns a
 `zed::Command` for `notist lsp`. Zed owns the subprocess, working directory, stdio
 connection and restart lifecycle; the adapter does not spawn a detached process.
-The server is enabled for **Notist**, **Notist Code** and **Notist Markdown**, not
-the injected inline helper.
+The server is enabled for **Notist** and **Notist Markdown**, not the injected
+inline helper.
 
 The existing server provides diagnostics, hover, go-to-definition and document
 symbols. Completion, rename and formatting are not advertised by that server.
@@ -108,7 +109,7 @@ Git, a C compiler, Tree-sitter CLI and Node.js. The inputs share the grammar
 repository's pinned toolchain versions. Rust includes the `wasm32-wasip2` target
 for the LSP adapter. Zed manages its C grammar WASI SDK separately.
 
-All four grammars are pinned to one immutable commit in `extension.toml`.
+All three grammars are pinned to one immutable commit in `extension.toml`.
 Highlights, bracket and injection queries are generated from that revision;
 Zed-specific indents, outline and text objects are maintained here.
 
@@ -122,7 +123,7 @@ cargo test --locked --manifest-path tests/validation/Cargo.toml
 cargo fmt --check --manifest-path tests/validation/Cargo.toml
 ```
 
-To update the grammar, change all four `rev` entries in `extension.toml` and the
+To update the grammar, change all three `rev` entries in `extension.toml` and the
 matching dependency revision in `tests/validation/Cargo.toml`, regenerate queries,
 update the validation lockfile with `cargo test`, and reinstall the dev extension:
 
@@ -142,7 +143,7 @@ python3 scripts/check-wasm.py
 ```
 
 On other platforms, pass the SDK's location explicitly or set `WASI_SDK_PATH`.
-The script uses Zed's grammar compilation flags and builds all four parsers in a
+The script uses Zed's grammar compilation flags and builds all three parsers in a
 temporary directory. `--grammar-dir ../tree-sitter-notist` avoids cloning again.
 Use `--output-dir grammars` to retain the modules in Zed's ignored local grammar
 cache. Zed can reuse these modules without invoking Clang until their parser or
