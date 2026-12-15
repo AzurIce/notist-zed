@@ -118,15 +118,15 @@ mod tests {
         for (language, source) in [
             (
                 notist::LANGUAGE,
-                "import \"lib.not\": panel as box, label;\nfn Document.render(self) -> Content {\n  let title = \"hello\";\n  [\n    # #(title)\n    #panel()[**Markdown** and #(1_000 + 2)]\n  ]\n}\nfn labels(xs: Array<String>) -> InlineContent { for x in xs [#text(text: x)] }\nfn count() -> Int { make_array().len() }",
+                "import \"lib.not\": panel as box, label;\nstruct Wide;\nstruct Tag(String);\nstruct Agent { human: Bool = false, cover: Path = p\"./cover.png\" }\nfn Agent.is_locked(self) -> Bool { self.human }\nfn Document.render(self)[body: Block = blocks(())] -> Block {\n  let title = \"hello\";\n  let a = Agent { human: true };\n  let d = Data { tag: Tag(\"rust\").0, locked: a.is_locked() };\n  [\n    # #(title)\n    #panel()[**Markdown** and #(1_000 + d.len())]\n  ]\n}\nfn labels(xs: List<String>) -> Inline { inlines(for x in xs { text(x) }) }\nfn count() -> Int { make_array().len() }",
             ),
             (
                 notist::MARKDOWN_LANGUAGE,
-                "@!(title: \"Guide\")\n#import \"lib.not\": panel\n\n# Heading\n\n#panel()[\n## Nested\n\n**Markdown** and #(1 + 2)\n]\n",
+                "@!{ title: \"Guide\", cover: p\"./banner.png\" }\n@!meta.Wide\n@!meta.Agent {\n  human: true,\n  prompt: \"owner\",\n}\n#import \"lib.not\": panel\n\n@Wide\n@Tag(\"rust\")\n@{ id: \"intro\" }\n# Heading\n\n#panel()[\n## Nested\n\n**Markdown** and #(1 + 2)\n]\n",
             ),
             (
                 notist::MARKDOWN_INLINE_LANGUAGE,
-                "**#link(\"./guide.md\")[guide]** and #(1 + 2) and #for x in (1, 2) [#text(text: str(x))]",
+                "@Wide@Tag(\"a\")@Agent { human: true }@{ class: \"hi\" }**#link(p\"./guide.md\")[guide]** and #(1 + 2) and #for x in (1, 2) [#text(text: str(x))]",
             ),
         ] {
             let mut parser = Parser::new();

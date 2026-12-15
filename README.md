@@ -3,8 +3,8 @@
 Language support for [Notist](https://github.com/AzurIce/Notist), powered by
 [tree-sitter-notist](https://github.com/AzurIce/tree-sitter-notist).
 
-- **Notist**: `.not` code modules, functions, methods, expressions and Markdown `[...]` content literals.
-- **Notist Markdown**: `.nmd` / `.notmd` (and opt-in `.md` / `.markdown`), with `#import`, `@(...)`/`@!(...)` annotations, `#(expr)` interpolation, `#call` expressions, and recursive Markdown/Notist body injections.
+- **Notist**: `.not` code modules, POD `struct` declarations and literals, `p"..."` path literals, functions, methods, expressions and Markdown `[...]` content literals.
+- **Notist Markdown**: `.nmd` / `.notmd` (and opt-in `.md` / `.markdown`), with `#import`, next-gen `@` / `@!` annotations (`@Type`, `@Type(...)`, `@Type { ... }`, `@{ ... }`, `@!{ ... }`), `#(expr)` interpolation, `#call` expressions, and recursive Markdown/Notist body injections.
 - Syntax highlighting, bracket matching, outline, indentation and text objects.
 
 The grammars include member/wildcard imports, `fn Type.method` / `self`, receiver

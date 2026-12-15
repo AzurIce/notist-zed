@@ -1,3 +1,6 @@
+(named_struct_fields "}" @end) @indent
+(tuple_struct_fields ")" @end) @indent
+(struct_body "}" @end) @indent
 (parameters ")" @end) @indent
 (comptime_parameters ">" @end) @indent
 (comptime_arguments ">" @end) @indent

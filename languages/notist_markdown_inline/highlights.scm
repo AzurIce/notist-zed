@@ -42,10 +42,14 @@
 (string) @string
 (path_literal) @string.special
 (number) @number
+(tuple_index) @number
 (boolean) @boolean
 (math) @string.special
 (call name: (path) @function)
 (reference name: (path) @variable)
+(struct_literal type: (path) @type)
+(annotation value: (path) @type)
+(annotation_call type: (path) @type)
 ["#import" "as" "let" "if" "else" "match" "comptime"] @keyword
 ["for" "in" "#for"] @keyword
 (for_expression binding: (identifier) @variable.parameter)
@@ -59,6 +63,6 @@
 (unary_expression operator: _ @operator)
 (named_argument name: (_) @variable.parameter)
 (dict_entry key: (_) @property)
-["(" ")" "[" "]"] @punctuation.bracket
+["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 ["#" "@" "@!" "," ":" "."] @punctuation.delimiter
 (negative_number "-" @operator)
