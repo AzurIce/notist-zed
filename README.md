@@ -4,13 +4,32 @@ Language support for [Notist](https://github.com/AzurIce/Notist), powered by
 [tree-sitter-notist](https://github.com/AzurIce/tree-sitter-notist).
 
 - **Notist**: `.not` code modules, POD `struct` declarations and literals, `p"..."` path literals, functions, methods, expressions and Markdown `[...]` content literals.
-- **Notist Markdown**: `.nmd` / `.notmd` (and opt-in `.md` / `.markdown`), with `#import`, next-gen `@` / `@!` annotations (`@Type`, `@Type(...)`, `@Type { ... }`, `@{ ... }`, `@!{ ... }`), `#(expr)` interpolation, `#call` expressions, and recursive Markdown/Notist body injections.
+- **Notist Markdown**: `.nmd` / `.notmd` (and opt-in `.md` / `.markdown`), with `#import`, element and document annotations, `#(expr)` interpolation, `#call` expressions, and recursive Markdown/Notist body injections.
 - Syntax highlighting, bracket matching, outline, indentation and text objects.
 
 The grammars include member/wildcard imports, `fn Type.method` / `self`, receiver
 methods, `for` / `#for` content loops, `#(expr)` interpolation and function `where`
 constraints. Type rules, constraint checking and resource resolution are handled by
 Notist's language server.
+
+Document annotations start a line with `@!`. Element annotations use `@`.
+Both accept unit, tuple and named structs, explicit `Data` dictionaries and
+dictionary shorthand. The marker, type path and field keys use Zed’s
+`attribute`, `type` and `property` captures. The same rules apply in Markdown
+content literals inside `.not` files.
+
+```nmd
+@!meta.Agent { human: true }
+@!{ title: "Guide" }
+@Data { id: "intro" }
+# Introduction
+
+@Wide@Tag("rust")@{ class: "hi" }**Example** and [docs](https://example.org).
+```
+
+Prose such as `contact @Alice` and `中文@Tag(1)` stays plain. Slashes in links,
+code spans and prose leave the rest of the line intact. Notist code still
+supports `//` comments and nested `/* ... */` comments.
 
 Ordinary `.md` / `.markdown` files keep Zed's built-in Markdown association. Select
 **Notist Markdown** manually (or associate `*.md` in Zed settings) to use Notist
@@ -65,9 +84,9 @@ connection and restart lifecycle; the adapter does not spawn a detached process.
 The server is enabled for **Notist** and **Notist Markdown**, not the injected
 inline helper.
 
-The existing server provides diagnostics, hover, go-to-definition and document
-symbols. Completion, rename and formatting are not advertised by that server.
-Capabilities come from the server's LSP handshake, not from Tree-sitter.
+The installed server advertises its capabilities during the LSP handshake.
+Current Notist versions provide diagnostics, hover, go-to-definition, symbols,
+completion and rename. Tree-sitter highlighting also works without the server.
 
 For a local Notist checkout, configure `.zed/settings.json` in that checkout:
 

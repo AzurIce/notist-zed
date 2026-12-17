@@ -3,7 +3,7 @@
 #[cfg(test)]
 mod tests {
     use std::{fs, path::PathBuf};
-    use tree_sitter::{Language, Parser, Query};
+    use tree_sitter::{Language, Parser, Query, QueryCursor, StreamingIterator};
     use tree_sitter_notist as notist;
 
     fn root() -> PathBuf {
@@ -111,6 +111,74 @@ mod tests {
             }
         }
         assert_eq!(count, 18);
+    }
+
+    #[test]
+    fn markdown_queries_limit_attributes_links_and_comments_to_their_source() {
+        let source = r#"@!meta.Agent {
+  human: true,
+}
+@Data { id: "intro" }
+@Wide@Tag("a")@{ class: "hi" }**bold** 中文@Bob(lead) and contact @Alice
+[components](https://github.com/AzurIce/notist-components)：KaTeX、Typst **after**
+#sum(12 /* nested /* note */ end */ / 2, // real
+  3) // prose"#;
+        let language: Language = notist::MARKDOWN_INLINE_LANGUAGE.into();
+        let mut parser = Parser::new();
+        parser.set_language(&language).unwrap();
+        let tree = parser.parse(source, None).unwrap();
+        assert!(
+            !tree.root_node().has_error(),
+            "{}",
+            tree.root_node().to_sexp()
+        );
+        let query = Query::new(
+            &language,
+            include_str!("../../languages/notist_markdown_inline/highlights.scm"),
+        )
+        .unwrap();
+        let mut cursor = QueryCursor::new();
+        let mut captures = cursor.captures(&query, tree.root_node(), source.as_bytes());
+        let mut actual = Vec::new();
+        while let Some((m, i)) = captures.next() {
+            let capture = m.captures[*i];
+            let kind = query.capture_names()[capture.index as usize];
+            if matches!(
+                kind,
+                "attribute"
+                    | "type"
+                    | "property"
+                    | "link_uri"
+                    | "emphasis.strong"
+                    | "comment"
+                    | "operator"
+            ) {
+                actual.push((kind, &source[capture.node.byte_range()]));
+            }
+        }
+        assert_eq!(
+            actual,
+            [
+                ("attribute", "@!"),
+                ("type", "meta.Agent"),
+                ("property", "human"),
+                ("attribute", "@"),
+                ("type", "Data"),
+                ("property", "id"),
+                ("attribute", "@"),
+                ("type", "Wide"),
+                ("attribute", "@"),
+                ("type", "Tag"),
+                ("attribute", "@"),
+                ("property", "class"),
+                ("emphasis.strong", "**bold**"),
+                ("link_uri", "https://github.com/AzurIce/notist-components"),
+                ("emphasis.strong", "**after**"),
+                ("comment", "/* nested /* note */ end */"),
+                ("operator", "/"),
+                ("comment", "// real"),
+            ]
+        );
     }
 
     #[test]
